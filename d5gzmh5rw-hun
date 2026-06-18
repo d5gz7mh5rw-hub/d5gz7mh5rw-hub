@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhận Kim Cương Miễn Phí</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        /* Khung chứa chính */
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #38bdf8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Ô nhập UID */
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #334155;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Lưới 6 mục chọn KC */
+        .kc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .kc-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid transparent;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .kc-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Viền xanh dương/xanh lá khi được chọn */
+        .kc-item.selected {
+            border-color: #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+            color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+
+        /* Nút xác nhận */
+        .btn-confirm {
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #3b82f6);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-confirm:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Bảng thông báo (Popup Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: scale(0.8);
+            transition: 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        /* Nút X đóng bảng ở góc phải */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 22px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #ff4a4a;
+        }
+
+        .modal-box p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        /* Nút quay về trang chủ */
+        .btn-home {
+            display: inline-block;
+            background: #334155;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-home:hover {
+            background: #475569;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Nạp Kim Cương</h2>
+        
+        <div class="input-group">
+            <label for="uidInput">Nhập UID tài khoản của bạn:</label>
+            <input type="text" id="uidInput" placeholder="Ví dụ: 123456789" autocomplete="off">
+        </div>
+
+        <div class="kc-grid">
+            <div class="kc-item" onclick="selectKC(this, '1000kc')">💎 1000kc</div>
+            <div class="kc-item" onclick="selectKC(this, '9999kc')">💎 9999kc</div>
+            <div class="kc-item" onclick="selectKC(this, '5000kc')">💎 5000kc</div>
+            <div class="kc-item" onclick="selectKC(this, '12000kc')">💎 12000kc</div>
+            <div class="kc-item" onclick="selectKC(this, '7000kc')">💎 7000kc</div>
+            <div class="kc-item" onclick="selectKC(this, '20000kc')">💎 20000kc</div>
+        </div>
+
+        <button class="btn-confirm" onclick="submitData()">Xác Nhận</button>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <p id="modalText">Bạn đã nhận được... vui lòng chờ 2 tiếng để kc vào acc</p>
+            
+            <a href="#" class="btn-home" onclick="reloadPage(event)">Quay về trang chủ</a>
+        </div>
+    </div>
+
+    <script>
+        let selectedAmount = "";
+
+        // Hàm xử lý khi ấn chọn mục KC (Hiện viền xanh)
+        function selectKC(element, amount) {
+            // Xóa viền xanh của mục đã chọn trước đó
+            const items = document.querySelectorAll('.kc-item');
+            items.forEach(item => item.classList.remove('selected'));
+            
+            // Thêm viền xanh cho mục vừa ấn
+            element.classList.add('selected');
+            selectedAmount = amount;
+        }
+
+        // Hàm xử lý khi ấn Xác nhận
+        function submitData() {
+            const uid = document.getElementById('uidInput').value.trim();
+
+            if (!uid) {
+                alert("Vui lòng nhập UID của bạn trước!");
+                return;
+            }
+
+            if (!selectedAmount) {
+                alert("Vui lòng chọn số lượng Kim Cương!");
+                return;
+            }
+
+            // Cập nhật nội dung thông báo đúng số KC đã chọn
+            const modalText = document.getElementById('modalText');
+            modalText.innerHTML = `Bạn đã nhận được <strong>${selectedAmount}</strong> thành công.<br>Vui lòng chờ 2 tiếng để KC vào acc!`;
+
+            // Hiển thị bảng nhỏ
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        // Hàm đóng bảng bằng dấu X
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        // Hàm làm mới trang khi chọn Quay về trang chủ
+        function reloadPage(event) {
+            event.preventDefault(); // Ngăn hành vi mặc định của thẻ a
+            window.location.reload(); // Reset lại toàn bộ trang web về ban đầu
+        }
+    </script>
+
+</body>
+</html>
